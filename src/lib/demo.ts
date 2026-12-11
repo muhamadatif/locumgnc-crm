@@ -1,0 +1,415 @@
+import type {
+  Application,
+  ContentBlock,
+  Job,
+  Referral,
+  Registration,
+  TaxonomyItem,
+  Testimonial,
+  User,
+} from "./types";
+
+const now = Date.now();
+const day = 86_400_000;
+
+function ago(days: number, hours = 9): string {
+  return new Date(now - days * day + hours * 3_600_000).toISOString();
+}
+
+export const demoUser: User & { passwordHash: string } = {
+  id: 1,
+  name: "Amina Rahman",
+  email: "admin@locumgnc.co.uk",
+  username: "admin",
+  role: "admin",
+  status: "active",
+  passwordHash: "",
+};
+
+export const demoUsers: User[] = [
+  demoUser,
+  {
+    id: 2,
+    name: "Daniel Okafor",
+    email: "daniel@locumgnc.co.uk",
+    username: "daniel",
+    role: "consultant",
+    status: "active",
+  },
+  {
+    id: 3,
+    name: "Priya Shah",
+    email: "priya@locumgnc.co.uk",
+    username: "priya",
+    role: "viewer",
+    status: "active",
+  },
+];
+
+export const demoTaxonomy: TaxonomyItem[] = [
+  { id: 1, label: "Primary Care", type: "category", usage: 14 },
+  { id: 2, label: "Secondary Care", type: "category", usage: 9 },
+  { id: 3, label: "Urgent Care", type: "category", usage: 6 },
+  { id: 4, label: "Corporate Health", type: "category", usage: 3 },
+  { id: 5, label: "Manchester", type: "location", usage: 5 },
+  { id: 6, label: "Leeds", type: "location", usage: 4 },
+  { id: 7, label: "Birmingham", type: "location", usage: 4 },
+  { id: 8, label: "London", type: "location", usage: 7 },
+  { id: 9, label: "Bristol", type: "location", usage: 3 },
+  { id: 10, label: "Sheffield", type: "location", usage: 2 },
+  { id: 11, label: "Liverpool", type: "location", usage: 3 },
+  { id: 12, label: "Remote / Hybrid", type: "location", usage: 4 },
+  { id: 13, label: "GP", type: "position", usage: 6 },
+  { id: 14, label: "Practice Nurse", type: "position", usage: 5 },
+  { id: 15, label: "Advanced Nurse Practitioner", type: "position", usage: 4 },
+  { id: 16, label: "Consultant", type: "position", usage: 3 },
+  { id: 17, label: "Healthcare Assistant", type: "position", usage: 2 },
+  { id: 18, label: "Pharmacist", type: "position", usage: 3 },
+  { id: 19, label: "Registrar", type: "position", usage: 2 },
+];
+
+export const demoJobs: Job[] = [
+  {
+    id: 1,
+    title: "Salaried GP — 6 sessions",
+    description:
+      "<p>Friendly four-partner practice in South Manchester seeking a salaried GP for six sessions per week. Flexible days, protected admin time and a manageable duty rota.</p><ul><li>6 sessions, permanent</li><li>EMIS Web</li><li>On-site parking</li></ul>",
+    picture: null,
+    categoryId: 1,
+    locationId: 5,
+    positionId: 13,
+    jobDate: ago(2).slice(0, 10),
+    status: "open",
+    createdAt: ago(2),
+  },
+  {
+    id: 2,
+    title: "Practice Nurse — 30 hours",
+    description:
+      "<p>Supportive teaching practice in Leeds looking for an experienced practice nurse to lead long-term condition reviews and cervical screening.</p>",
+    picture: null,
+    categoryId: 1,
+    locationId: 6,
+    positionId: 14,
+    jobDate: ago(4).slice(0, 10),
+    status: "open",
+    createdAt: ago(4),
+  },
+  {
+    id: 3,
+    title: "Locum ANP — Urgent Care",
+    description:
+      "<p>Weekend and evening cover for a Birmingham urgent treatment centre. SystemOne experience preferred.</p>",
+    picture: null,
+    categoryId: 3,
+    locationId: 7,
+    positionId: 15,
+    jobDate: ago(5).slice(0, 10),
+    status: "open",
+    createdAt: ago(5),
+  },
+  {
+    id: 4,
+    title: "Consultant Radiologist",
+    description:
+      "<p>12-month fixed term consultant post with a London NHS trust. FRCR required.</p>",
+    picture: null,
+    categoryId: 2,
+    locationId: 8,
+    positionId: 16,
+    jobDate: ago(7).slice(0, 10),
+    status: "open",
+    createdAt: ago(7),
+  },
+  {
+    id: 5,
+    title: "Healthcare Assistant",
+    description:
+      "<p>Part-time HCA required for a Bristol practice. Phlebotomy and dressings experience essential.</p>",
+    picture: null,
+    categoryId: 1,
+    locationId: 9,
+    positionId: 17,
+    jobDate: ago(9).slice(0, 10),
+    status: "open",
+    createdAt: ago(9),
+  },
+  {
+    id: 6,
+    title: "Clinical Pharmacist — PCN",
+    description:
+      "<p>PCN role covering three practices in Sheffield. Structured medication reviews and care home support.</p>",
+    picture: null,
+    categoryId: 1,
+    locationId: 10,
+    positionId: 18,
+    jobDate: ago(11).slice(0, 10),
+    status: "open",
+    createdAt: ago(11),
+  },
+  {
+    id: 7,
+    title: "Occupational Health Nurse",
+    description:
+      "<p>Remote-first occupational health role for a national employer. SEQOHS accredited service.</p>",
+    picture: null,
+    categoryId: 4,
+    locationId: 12,
+    positionId: 14,
+    jobDate: ago(14).slice(0, 10),
+    status: "open",
+    createdAt: ago(14),
+  },
+  {
+    id: 8,
+    title: "Emergency Medicine Registrar",
+    description:
+      "<p>ST4+ registrar for a Liverpool emergency department. Rota shared six weeks in advance.</p>",
+    picture: null,
+    categoryId: 2,
+    locationId: 11,
+    positionId: 19,
+    jobDate: ago(16).slice(0, 10),
+    status: "closed",
+    createdAt: ago(16),
+  },
+];
+
+function app(
+  id: number,
+  name: string,
+  email: string,
+  phone: string,
+  position: string,
+  days: number,
+  status: Application["status"],
+  message: string,
+  reason: string | null = null,
+): Application {
+  return {
+    id,
+    name,
+    email,
+    phone,
+    position,
+    cvUrl: `https://www.locumgnc.co.uk/web_cms/images/demo-cv-${id}.pdf`,
+    message,
+    type: "apply",
+    status,
+    submittedAt: ago(days),
+    decidedAt: status === "new" ? null : ago(Math.max(days - 1, 0), 14),
+    decisionReason: reason,
+    jobId: null,
+  };
+}
+
+export const demoApplications: Application[] = [
+  app(101, "Dr Hannah Clarke", "hannah.clarke@example.com", "07700 900112", "Salaried GP — 6 sessions", 0, "new", "Available from next month, six sessions preferred."),
+  app(102, "Michael Adeyemi", "m.adeyemi@example.com", "07700 900113", "Practice Nurse — 30 hours", 0, "new", "15 years practice nursing experience in Leeds."),
+  app(103, "Sarah Whitfield", "sarah.whitfield@example.com", "07700 900114", "Locum ANP — Urgent Care", 1, "new", "Weekend cover available, SystemOne trained."),
+  app(104, "Dr Tomasz Nowak", "t.nowak@example.com", "07700 900115", "Consultant Radiologist", 1, "new", "FRCR, 9 years consultant experience."),
+  app(105, "Grace Bennett", "grace.bennett@example.com", "07700 900116", "Healthcare Assistant", 2, "new", "Phlebotomy and wound care trained."),
+  app(106, "Dr Aisha Karim", "aisha.karim@example.com", "07700 900117", "Clinical Pharmacist — PCN", 3, "accepted", "Independent prescriber, PCN experience.", null),
+  app(107, "James O'Connor", "j.oconnor@example.com", "07700 900118", "Salaried GP — 6 sessions", 4, "accepted", "Ready to start with four weeks' notice.", null),
+  app(108, "Dr Emily Carter", "emily.carter@example.com", "07700 900119", "Occupational Health Nurse", 5, "accepted", "SEQOHS experience, remote preferred.", null),
+  app(109, "Ravi Patel", "ravi.patel@example.com", "07700 900120", "Emergency Medicine Registrar", 6, "rejected", "Looking for a different region.", "Role closed before interview stage."),
+  app(110, "Laura Simmons", "laura.simmons@example.com", "07700 900121", "Practice Nurse — 30 hours", 7, "rejected", "Available part-time only.", "Hours did not match the practice requirement."),
+  app(111, "Dr Peter Mensah", "peter.mensah@example.com", "07700 900122", "Consultant Radiologist", 9, "rejected", "Interested in locum work only.", "Permanent post, candidate wanted locum."),
+  app(112, "Dr Sofia Rossi", "sofia.rossi@example.com", "07700 900123", "Salaried GP — 6 sessions", 11, "accepted", "Relocating to Manchester in spring.", null),
+  app(113, "Daniel Wright", "daniel.wright@example.com", "07700 900124", "Healthcare Assistant", 13, "new", "Available immediately, full driving licence."),
+  app(114, "Chloe Evans", "chloe.evans@example.com", "07700 900125", "Locum ANP — Urgent Care", 16, "accepted", "Evenings and weekends.", null),
+];
+
+export const demoRegistrations: Registration[] = [
+  {
+    id: 201,
+    name: "Dr Alan Mercer",
+    email: "alan.mercer@example.com",
+    phone: "07700 900201",
+    position: "GP",
+    message: "Looking for regular locum sessions in the North West.",
+    type: "register",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-201.pdf",
+    createdAt: ago(1),
+  },
+  {
+    id: 202,
+    name: "Nadia Hussain",
+    email: "nadia.hussain@example.com",
+    phone: "07700 900202",
+    position: "Practice Nurse",
+    message: "Interested in permanent or long-term locum work.",
+    type: "register",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-202.pdf",
+    createdAt: ago(3),
+  },
+  {
+    id: 203,
+    name: "Oakfield Medical Centre",
+    email: "manager@oakfield.example.com",
+    phone: "0161 000 0303",
+    position: "Client enquiry",
+    message: "Two GP sessions and one nurse shift per week.",
+    type: "client",
+    cvUrl: "",
+    createdAt: ago(6),
+  },
+  {
+    id: 204,
+    name: "Dr Beatrice Lam",
+    email: "b.lam@example.com",
+    phone: "07700 900204",
+    position: "Consultant",
+    message: "Radiology locum cover, weekends.",
+    type: "register",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-204.pdf",
+    createdAt: ago(8),
+  },
+  {
+    id: 205,
+    name: "Harbour Health Partnership",
+    email: "ops@harbourhealth.example.com",
+    phone: "0117 000 0505",
+    position: "Client enquiry",
+    message: "Recurring ANP cover for urgent care hub.",
+    type: "client",
+    cvUrl: "",
+    createdAt: ago(12),
+  },
+  {
+    id: 206,
+    name: "Dr Yusuf Ali",
+    email: "yusuf.ali@example.com",
+    phone: "07700 900206",
+    position: "Registrar",
+    message: "Seeking registrar-level ED shifts.",
+    type: "register",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-206.pdf",
+    createdAt: ago(18),
+  },
+];
+
+export const demoReferrals: Referral[] = [
+  {
+    id: 301,
+    yourName: "Dr Hannah Clarke",
+    friendName: "Dr Megan Doyle",
+    yourEmail: "hannah.clarke@example.com",
+    friendEmail: "megan.doyle@example.com",
+    yourPhone: "07700 900112",
+    friendPhone: "07700 900301",
+    position: "GP",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-301.pdf",
+    message: "Megan is relocating from Dublin and is looking for sessions.",
+    createdAt: ago(2),
+  },
+  {
+    id: 302,
+    yourName: "Michael Adeyemi",
+    friendName: "Ruth Okoro",
+    yourEmail: "m.adeyemi@example.com",
+    friendEmail: "ruth.okoro@example.com",
+    yourPhone: "07700 900113",
+    friendPhone: "07700 900302",
+    position: "Practice Nurse",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-302.pdf",
+    message: "Ruth has 8 years of practice nursing experience.",
+    createdAt: ago(7),
+  },
+  {
+    id: 303,
+    yourName: "Dr Sofia Rossi",
+    friendName: "Dr Luca Bianchi",
+    yourEmail: "sofia.rossi@example.com",
+    friendEmail: "luca.bianchi@example.com",
+    yourPhone: "07700 900123",
+    friendPhone: "07700 900303",
+    position: "GP",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-303.pdf",
+    message: "Luca is interested in out-of-hours work.",
+    createdAt: ago(13),
+  },
+  {
+    id: 304,
+    yourName: "Grace Bennett",
+    friendName: "Amy Turner",
+    yourEmail: "grace.bennett@example.com",
+    friendEmail: "amy.turner@example.com",
+    yourPhone: "07700 900116",
+    friendPhone: "07700 900304",
+    position: "Healthcare Assistant",
+    cvUrl: "https://www.locumgnc.co.uk/web_cms/images/demo-cv-304.pdf",
+    message: "Amy is looking for full-time HCA work in Bristol.",
+    createdAt: ago(21),
+  },
+];
+
+export const demoTestimonials: Testimonial[] = [
+  {
+    id: 401,
+    name: "Dr Hannah Clarke",
+    role: "Salaried GP, Manchester",
+    quote:
+      "The team understood exactly the kind of practice I wanted and found it within a fortnight. Straightforward, honest and genuinely supportive.",
+    picture: null,
+    createdAt: ago(9),
+  },
+  {
+    id: 402,
+    name: "Oakfield Medical Centre",
+    role: "Practice Manager",
+    quote:
+      "Cover has never been easier to arrange. One call and we had a GP and a nurse booked for the following week.",
+    picture: null,
+    createdAt: ago(24),
+  },
+  {
+    id: 403,
+    name: "Ruth Okoro",
+    role: "Practice Nurse, Leeds",
+    quote:
+      "They kept me informed at every stage and negotiated hours that actually worked around my family.",
+    picture: null,
+    createdAt: ago(38),
+  },
+  {
+    id: 404,
+    name: "Harbour Health Partnership",
+    role: "Operations Lead",
+    quote:
+      "Reliable, compliant and quick to respond. Our urgent care hub depends on their ANP cover.",
+    picture: null,
+    createdAt: ago(52),
+  },
+];
+
+export const demoContent: ContentBlock[] = [
+  {
+    id: 501,
+    title: "Why work with Locum GNC?",
+    body: "<p>We combine local knowledge with a national network of clinicians, matching the right person to the right practice — every time.</p>",
+    type: "candidate",
+    createdAt: ago(30),
+  },
+  {
+    id: 502,
+    title: "Registration made simple",
+    body: "<p>Send us your CV and availability. Our consultants will handle compliance, references and interview preparation.</p>",
+    type: "candidate",
+    createdAt: ago(29),
+  },
+  {
+    id: 503,
+    title: "Flexible staffing, without the admin",
+    body: "<p>From a single shift to a full rota, we manage compliance and payroll so your team can focus on patients.</p>",
+    type: "clients",
+    createdAt: ago(28),
+  },
+  {
+    id: 504,
+    title: "Sector-leading compliance",
+    body: "<p>Every clinician is fully vetted, with right-to-work, DBS and professional registration checks completed before booking.</p>",
+    type: "clients",
+    createdAt: ago(27),
+  },
+];

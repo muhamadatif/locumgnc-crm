@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+build
+.env
+.env.local
+.env*.local
+*.log
+.DS_Store
+next-env.d.ts
+.tsbuildinfo
+uploads/*
+!uploads/.gitkeep
+tsconfig.tsbuildinfo
